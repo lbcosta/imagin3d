@@ -6,7 +6,7 @@
 # chosen (gitleaks was suggested); until then this project runs without it.
 commands = [
   { name = "build", run = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j" },
-  { name = "test", run = "ctest --test-dir build --output-on-failure" },
+  { name = "test", run = "ctest --test-dir build --output-on-failure --no-tests=error" },
 ]
 
 [budget]
