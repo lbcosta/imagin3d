@@ -52,3 +52,8 @@ add_executable(lighting_test
         src/lib/Lighting/Reflection.cpp
         src/lib/Math/vec3.cpp)
 add_test(NAME lighting_test COMMAND lighting_test)
+
+add_executable(color_test
+        tests/color_test.cpp
+        src/lib/Lighting/ColorByte.cpp)
+add_test(NAME color_test COMMAND color_test)

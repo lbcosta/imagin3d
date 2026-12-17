@@ -1,0 +1,132 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 99b6421..49656bf 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -51,4 +51,9 @@ add_executable(lighting_test
+         tests/lighting_test.cpp
+         src/lib/Lighting/Reflection.cpp
+         src/lib/Math/vec3.cpp)
+-add_test(NAME lighting_test COMMAND lighting_test)
+\ No newline at end of file
++add_test(NAME lighting_test COMMAND lighting_test)
++
++add_executable(color_test
++        tests/color_test.cpp
++        src/lib/Lighting/ColorByte.cpp)
++add_test(NAME color_test COMMAND color_test)
+\ No newline at end of file
+diff --git a/src/lib/Lighting/ColorByte.cpp b/src/lib/Lighting/ColorByte.cpp
+new file mode 100644
+index 0000000..71521eb
+--- /dev/null
++++ b/src/lib/Lighting/ColorByte.cpp
+@@ -0,0 +1,7 @@
++#include "ColorByte.h"
++
++#include <algorithm>
++
++unsigned char ColorComponentToByte(double component) {
++    return static_cast<unsigned char>(std::min(component, 1.0) * 255);
++}
+diff --git a/src/lib/Lighting/ColorByte.h b/src/lib/Lighting/ColorByte.h
+new file mode 100644
+index 0000000..803775a
+--- /dev/null
++++ b/src/lib/Lighting/ColorByte.h
+@@ -0,0 +1,9 @@
++#ifndef IMAGIN3D_COLORBYTE_H
++#define IMAGIN3D_COLORBYTE_H
++
++// Converts one colour component to a byte: the component is limited to 1 from
++// above, multiplied by 255 and the fraction is cut off (not rounded).
++// No lower limit and no NaN handling.
++unsigned char ColorComponentToByte(double component);
++
++#endif
+diff --git a/src/lib/Scene/Scene.cpp b/src/lib/Scene/Scene.cpp
+index 125c070..9b44f0b 100644
+--- a/src/lib/Scene/Scene.cpp
++++ b/src/lib/Scene/Scene.cpp
+@@ -4,6 +4,7 @@
+ 
+ #include "Scene.h"
+ #include "../Lighting/Reflection.h"
++#include "../Lighting/ColorByte.h"
+ 
+ #include <cmath>
+ 
+@@ -26,9 +27,9 @@ void Scene::Render() {
+             VectorRay ray = this->camera.PrimaryRay(row, col, this->canvasRowsNumber, this->canvasColsNumber);
+             if (Object* closestObject = this->GetClosestObject(ray); closestObject != nullptr) {
+                 vec3 color = this->CalculateObjectLighting(closestObject, ray);
+-                pixel.r = static_cast<unsigned char>(color.r * 255);
+-                pixel.g = static_cast<unsigned char>(color.g * 255);
+-                pixel.b = static_cast<unsigned char>(color.b * 255);
++                pixel.r = ColorComponentToByte(color.r);
++                pixel.g = ColorComponentToByte(color.g);
++                pixel.b = ColorComponentToByte(color.b);
+                 pixel.a = 255;
+             } else {
+                 pixel = GRAY;
+diff --git a/tests/color_test.cpp b/tests/color_test.cpp
+new file mode 100644
+index 0000000..03a6106
+--- /dev/null
++++ b/tests/color_test.cpp
+@@ -0,0 +1,56 @@
++#include <iostream>
++#include <limits>
++
++#include "../src/lib/Lighting/ColorByte.h"
++
++static int failures = 0;
++
++#define CHECK(cond)                                                              \
++    do {                                                                         \
++        if (!(cond)) {                                                           \
++            std::cerr << __FILE__ << ":" << __LINE__ << ": FAILED: " #cond "\n"; \
++            ++failures;                                                          \
++        }                                                                        \
++    } while (0)
++
++static void TestInRangeLiterals() {
++    CHECK(ColorComponentToByte(0.0) == 0);
++    CHECK(ColorComponentToByte(0.25) == 63);
++    CHECK(ColorComponentToByte(0.5) == 127);
++    CHECK(ColorComponentToByte(0.75) == 191);
++    CHECK(ColorComponentToByte(0.999) == 254);
++    CHECK(ColorComponentToByte(1.0) == 255);
++}
++
++static void TestAboveOneGives255() {
++    CHECK(ColorComponentToByte(1.004) == 255);
++    CHECK(ColorComponentToByte(1.5) == 255);
++    CHECK(ColorComponentToByte(1.7) == 255);
++    CHECK(ColorComponentToByte(2.0) == 255);
++    CHECK(ColorComponentToByte(10.0) == 255);
++    CHECK(ColorComponentToByte(1e300) == 255);
++    CHECK(ColorComponentToByte(std::numeric_limits<double>::infinity()) == 255);
++}
++
++static void TestSameAsOldExpression() {
++    for (int i = 0; i <= 10000; ++i) {
++        double c = i / 10000.0;
++        CHECK(ColorComponentToByte(c) == static_cast<unsigned char>(c * 255));
++    }
++    for (int k = 0; k <= 255; ++k) {
++        double c = k / 255.0;
++        CHECK(ColorComponentToByte(c) == static_cast<unsigned char>(c * 255));
++    }
++}
++
++int main() {
++    TestInRangeLiterals();
++    TestAboveOneGives255();
++    TestSameAsOldExpression();
++    if (failures != 0) {
++        std::cerr << failures << " check(s) failed\n";
++        return 1;
++    }
++    std::cout << "color_test: all checks passed\n";
++    return 0;
++}
