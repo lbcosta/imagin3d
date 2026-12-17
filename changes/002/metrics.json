@@ -1,7 +1,7 @@
 {
   "change": "002",
   "branch": "change/002",
-  "state": "waiting-approval",
+  "state": "in-progress",
   "created_at": "2026-12-17T18:52:09.611198+00:00",
   "route": [
     "spec",
@@ -69,6 +69,10 @@
     {
       "state": "waiting-approval",
       "at": "2026-12-17T18:53:26.338253+00:00"
+    },
+    {
+      "state": "in-progress",
+      "at": "2026-12-17T18:56:47.107546+00:00"
     }
   ],
   "quota_ceiling": {
