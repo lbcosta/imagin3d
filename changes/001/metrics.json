@@ -126,5 +126,13 @@
   "quota_ceiling": {
     "anthropic": "active (last rate_limit_event)"
   },
-  "phase": "gates"
+  "phase": "verify",
+  "gates": [
+    {
+      "round": 1,
+      "passed": true,
+      "at": "2026-12-17T17:48:47.138318+00:00"
+    }
+  ],
+  "feedback": null
 }
