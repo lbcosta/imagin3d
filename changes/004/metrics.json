@@ -107,6 +107,28 @@
         "fallback_credit": null
       },
       "seconds": 26.26
+    },
+    {
+      "step": "verify",
+      "round": 1,
+      "attempt": 1,
+      "at": "2026-12-17T19:22:39.067740+00:00",
+      "cost_unknown": true,
+      "agent": "agy",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "medium",
+      "ok": true,
+      "reason": "",
+      "cost_usd": 0.0,
+      "usage": {
+        "input_tokens": 24168,
+        "output_tokens": 6394,
+        "thinking_tokens": 5891,
+        "cache_read_tokens": 46944,
+        "total_tokens": 30562
+      },
+      "seconds": 55.146
     }
   ],
   "state_history": [
@@ -124,9 +146,10 @@
     }
   ],
   "quota_ceiling": {
-    "anthropic": "active (last rate_limit_event)"
+    "anthropic": "active (last rate_limit_event)",
+    "google": "active (agy usage --json)"
   },
-  "phase": "verify",
+  "phase": "integrate",
   "gates": [
     {
       "round": 1,
@@ -134,5 +157,19 @@
       "at": "2026-12-17T19:21:37.974653+00:00"
     }
   ],
-  "feedback": null
+  "feedback": null,
+  "verifications": [
+    {
+      "number": 1,
+      "round": 1,
+      "verifier": "gemini",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "verdict": "approved",
+      "findings": [],
+      "commit": "9db0ba8eb85cfa02426a3e4441b68f555a1b64bc",
+      "report": "changes/004/verification-1.md"
+    }
+  ],
+  "verify_attempts": 0
 }
