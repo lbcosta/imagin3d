@@ -4,6 +4,7 @@
 
 #include "Scene.h"
 #include "../Lighting/Reflection.h"
+#include "../Lighting/ColorByte.h"
 
 #include <cmath>
 
@@ -26,9 +27,9 @@ void Scene::Render() {
             VectorRay ray = this->camera.PrimaryRay(row, col, this->canvasRowsNumber, this->canvasColsNumber);
             if (Object* closestObject = this->GetClosestObject(ray); closestObject != nullptr) {
                 vec3 color = this->CalculateObjectLighting(closestObject, ray);
-                pixel.r = static_cast<unsigned char>(color.r * 255);
-                pixel.g = static_cast<unsigned char>(color.g * 255);
-                pixel.b = static_cast<unsigned char>(color.b * 255);
+                pixel.r = ColorComponentToByte(color.r);
+                pixel.g = ColorComponentToByte(color.g);
+                pixel.b = ColorComponentToByte(color.b);
                 pixel.a = 255;
             } else {
                 pixel = GRAY;
