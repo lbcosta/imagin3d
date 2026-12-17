@@ -28,14 +28,14 @@
         - [ ] **1.5.3. Direcional (+0.5)**
         - [x] **1.5.4. Ambiente (Obrigatório)**
 
-- [ ] **2. Câmera**
-    - [ ] **2.1. Permitir a especificação de (Obrigatório)**
-        - [ ] Posição da câmera (Eye)
-        - [ ] Direcionamento de visada (At point)
-        - [ ] Orientação da câmara em torno do eixo de visada (Up point)
-    - [ ] **2.2. Parâmetros adicionais (Obrigatório)**
-        - [ ] Distância focal (d)
-        - [ ] Campo de visão (definir as coordenadas da janela: xmin, xmax, ymin, ymax)
+- [x] **2. Câmera**
+    - [x] **2.1. Permitir a especificação de (Obrigatório)**
+        - [x] Posição da câmera (Eye)
+        - [x] Direcionamento de visada (At point)
+        - [x] Orientação da câmara em torno do eixo de visada (Up point)
+    - [x] **2.2. Parâmetros adicionais (Obrigatório)**
+        - [x] Distância focal (d)
+        - [x] Campo de visão (definir as coordenadas da janela: xmin, xmax, ymin, ymax)
 
 - [ ] **3. Projeções**
     - [ ] **3.1. Perspectiva (Obrigatório)**

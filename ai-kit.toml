@@ -2,11 +2,14 @@
 
 [gates]
 # One entry per deterministic gate (build, tests, lint, secrets), run in this
-# order before the LLM verifier (R8). The secrets gate is still to be
-# chosen (gitleaks was suggested); until then this project runs without it.
+# order before the LLM verifier (R8).
+#
+# Secrets: gitleaks (8.19 or newer, decided by Leo on 2026-12-17) scans the
+# commits of the change, from main to HEAD, and exits 1 when it finds a secret.
 commands = [
   { name = "build", run = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j" },
   { name = "test", run = "ctest --test-dir build --output-on-failure --no-tests=error" },
+  { name = "secrets", run = "gitleaks git --no-banner --redact --log-opts=main..HEAD ." },
 ]
 
 [budget]
