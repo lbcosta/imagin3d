@@ -1,0 +1,30 @@
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+-- Getting raylib from Github
+-- Testing if -Werror=pointer-arith can be used -- compiles
+-- Testing if -Werror=implicit-function-declaration can be used -- compiles
+-- Testing if -fno-strict-aliasing can be used -- compiles
+-- Using raylib's GLFW
+-- Including X11 support
+-- Audio Backend: miniaudio
+-- Building raylib static library
+-- Generated build type: Release
+-- Compiling with the flags:
+--   PLATFORM=PLATFORM_DESKTOP
+--   GRAPHICS=GRAPHICS_API_OPENGL_33
+-- Configuring done (4.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/leo/harkness-m2/imagin3d/build
+[  3%] Building CXX object CMakeFiles/lighting_test.dir/tests/lighting_test.cpp.o
+[  3%] Building CXX object CMakeFiles/lighting_test.dir/src/lib/Lighting/Reflection.cpp.o
+[  5%] Building CXX object CMakeFiles/lighting_test.dir/src/lib/Math/vec3.cpp.o
+[ 13%] Built target camera_test
+[ 51%] Built target glfw
+[ 65%] Built target raylib
+[ 66%] Building CXX object CMakeFiles/imagin3d.dir/src/lib/Lighting/Reflection.cpp.o
+[ 68%] Building CXX object CMakeFiles/imagin3d.dir/src/lib/Scene/Scene.cpp.o
+[ 70%] Linking CXX executable imagin3d
+[ 98%] Built target imagin3d
+[100%] Linking CXX executable lighting_test
+[100%] Built target lighting_test
+
+[exit 0]

@@ -1,0 +1,158 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3c312b4..99b6421 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -45,4 +45,10 @@ add_executable(camera_test
+         src/lib/Camera/PerspectiveCamera.cpp
+         src/lib/VectorRay/VectorRay.cpp
+         src/lib/Math/vec3.cpp)
+-add_test(NAME camera_test COMMAND camera_test)
+\ No newline at end of file
++add_test(NAME camera_test COMMAND camera_test)
++
++add_executable(lighting_test
++        tests/lighting_test.cpp
++        src/lib/Lighting/Reflection.cpp
++        src/lib/Math/vec3.cpp)
++add_test(NAME lighting_test COMMAND lighting_test)
+\ No newline at end of file
+diff --git a/src/lib/Lighting/Reflection.cpp b/src/lib/Lighting/Reflection.cpp
+new file mode 100644
+index 0000000..edd9def
+--- /dev/null
++++ b/src/lib/Lighting/Reflection.cpp
+@@ -0,0 +1,5 @@
++#include "Reflection.h"
++
++vec3 ReflectDirection(const vec3& l, const vec3& n) {
++    return n * (2.0 * n.dot(l)) - l;
++}
+diff --git a/src/lib/Lighting/Reflection.h b/src/lib/Lighting/Reflection.h
+new file mode 100644
+index 0000000..e7e51bc
+--- /dev/null
++++ b/src/lib/Lighting/Reflection.h
+@@ -0,0 +1,11 @@
++#ifndef IMAGIN3D_REFLECTION_H
++#define IMAGIN3D_REFLECTION_H
++
++#include "../Math/vec3.h"
++
++// Reflection of the light direction l about the normal n: 2 * (n.l) * n - l.
++// l points from the surface to the light; both vectors must be unit length.
++// Nothing is normalized or validated here.
++vec3 ReflectDirection(const vec3& l, const vec3& n);
++
++#endif
+diff --git a/src/lib/Scene/Scene.cpp b/src/lib/Scene/Scene.cpp
+index 7903ccc..125c070 100644
+--- a/src/lib/Scene/Scene.cpp
++++ b/src/lib/Scene/Scene.cpp
+@@ -3,6 +3,7 @@
+ //
+ 
+ #include "Scene.h"
++#include "../Lighting/Reflection.h"
+ 
+ #include <cmath>
+ 
+@@ -83,7 +84,7 @@ vec3 Scene::CalculateObjectLighting(Object *object, VectorRay ray) {
+         vec3 v = vec3() - ray.Direction();
+         vec3 n = object->Normal(ray);
+         vec3 l = (this->lightPosition - intersectionPoint).normalize();
+-        vec3 r = (n - l) * (n.dot(l) * 2.0);
++        vec3 r = ReflectDirection(l, n);
+ 
+         // attenuation factors
+         double fd = max(n.dot(l), 0.0);
+diff --git a/tests/lighting_test.cpp b/tests/lighting_test.cpp
+new file mode 100644
+index 0000000..87ccd54
+--- /dev/null
++++ b/tests/lighting_test.cpp
+@@ -0,0 +1,85 @@
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <iostream>
++
++#include "../src/lib/Lighting/Reflection.h"
++
++static int failures = 0;
++
++#define CHECK(cond)                                                              \
++    do {                                                                         \
++        if (!(cond)) {                                                           \
++            std::cerr << __FILE__ << ":" << __LINE__ << ": FAILED: " #cond "\n"; \
++            ++failures;                                                          \
++        }                                                                        \
++    } while (0)
++
++static bool near(double a, double b, double tol = 1e-9) { return std::fabs(a - b) <= tol; }
++static bool near(const vec3& a, const vec3& b, double tol = 1e-9) {
++    return near(a.x, b.x, tol) && near(a.y, b.y, tol) && near(a.z, b.z, tol);
++}
++
++// Deterministic generator (LCG) returning values in [-1, 1).
++static uint64_t state = 12345;
++static double next() {
++    state = state * 6364136223846793005ULL + 1442695040888963407ULL;
++    return static_cast<double>(state >> 11) / 4503599627370496.0 - 1.0;
++}
++
++static vec3 randomUnit() {
++    for (;;) {
++        vec3 v(next(), next(), next());
++        double m = v.magnitude();
++        if (m > 0.1 && m <= 1.0) return v * (1.0 / m);
++    }
++}
++
++static void testKnownCases() {
++    CHECK(near(ReflectDirection(vec3(0, 1, 0), vec3(0, 1, 0)), vec3(0, 1, 0)));
++    CHECK(near(ReflectDirection(vec3(0.6, 0.8, 0), vec3(0, 1, 0)), vec3(-0.6, 0.8, 0)));
++    CHECK(near(ReflectDirection(vec3(0, 0, 1), vec3(2.0 / 3, 2.0 / 3, 1.0 / 3)),
++               vec3(4.0 / 9, 4.0 / 9, -7.0 / 9)));
++    CHECK(near(ReflectDirection(vec3(1, 0, 0), vec3(0, 1, 0)), vec3(-1, 0, 0)));
++    CHECK(near(ReflectDirection(vec3(0.6, -0.8, 0), vec3(0, 1, 0)), vec3(-0.6, -0.8, 0)));
++}
++
++static void testProperties() {
++    int negatives = 0;
++    for (int i = 0; i < 300; ++i) {
++        vec3 l = randomUnit();
++        vec3 n = randomUnit();
++        if (n.dot(l) < 0) ++negatives;
++        vec3 r = ReflectDirection(l, n);
++
++        CHECK(near(r.magnitude(), 1.0));
++        CHECK(near(n.dot(r), n.dot(l)));
++        CHECK(near((l + r).cross(n), vec3(0, 0, 0)));
++
++        // independent of the direction of the normal
++        CHECK(near(r, ReflectDirection(l, n * -1.0)));
++    }
++    CHECK(negatives > 0);
++}
++
++static double specular(const vec3& v, const vec3& r, double s) { return std::pow(std::max(v.dot(r), 0.0), s); }
++
++static void testSpecularFactor() {
++    vec3 r = ReflectDirection(vec3(0.6, 0.8, 0), vec3(0, 1, 0));
++    CHECK(near(specular(vec3(-0.6, 0.8, 0), r, 10), 1.0));
++    CHECK(near(specular(vec3(0, 1, 0), r, 1), 0.8));
++    CHECK(near(specular(vec3(0, 1, 0), r, 2), 0.64));
++    CHECK(near(specular(vec3(0.8, -0.6, 0), r, 1), 0.0));
++}
++
++int main() {
++    testKnownCases();
++    testProperties();
++    testSpecularFactor();
++    if (failures != 0) {
++        std::cerr << failures << " check(s) failed\n";
++        return 1;
++    }
++    std::cout << "all lighting checks passed\n";
++    return 0;
++}

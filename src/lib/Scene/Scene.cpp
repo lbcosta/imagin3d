@@ -3,6 +3,7 @@
 //
 
 #include "Scene.h"
+#include "../Lighting/Reflection.h"
 
 #include <cmath>
 
@@ -83,7 +84,7 @@ vec3 Scene::CalculateObjectLighting(Object *object, VectorRay ray) {
         vec3 v = vec3() - ray.Direction();
         vec3 n = object->Normal(ray);
         vec3 l = (this->lightPosition - intersectionPoint).normalize();
-        vec3 r = (n - l) * (n.dot(l) * 2.0);
+        vec3 r = ReflectDirection(l, n);
 
         // attenuation factors
         double fd = max(n.dot(l), 0.0);

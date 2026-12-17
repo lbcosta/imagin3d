@@ -46,3 +46,9 @@ add_executable(camera_test
         src/lib/VectorRay/VectorRay.cpp
         src/lib/Math/vec3.cpp)
 add_test(NAME camera_test COMMAND camera_test)
+
+add_executable(lighting_test
+        tests/lighting_test.cpp
+        src/lib/Lighting/Reflection.cpp
+        src/lib/Math/vec3.cpp)
+add_test(NAME lighting_test COMMAND lighting_test)
