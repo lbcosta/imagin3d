@@ -2,3 +2,9 @@
 cmake-build-*/
 # CLion
 .idea
+
+# Build
+build/
+
+# Python
+__pycache__/

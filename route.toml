@@ -1,0 +1,64 @@
+# Models and efforts chosen by Leo on 2026-12-17 (thread "Escolher modelo e
+# esforço por etapa do kit"). max_attempts values are a proposal by Claude,
+# pending his review.
+# The route of a change: the steps run in the order written here (R1).
+# The kit refuses a step out of this order and rejects a route that breaks
+# its invariants: spec before approve before write, gates before verify,
+# verify before integrate, and verify is always present (R3, R8, R23).
+#
+
+[[steps]]
+name = "spec"
+agent = "claude"
+model = "claude-opus-5-5"
+effort = "medium"
+# Proposal by Claude, pending review: 2 attempts, the same as max_rejections.
+max_attempts = 2
+max_turns = 20
+timeout_minutes = 30
+# An Edit rule, not a Write rule: Claude Code 2.1.347 denies Write(path)
+# even on the right path, and an Edit rule lets Write create the file there.
+allowed_tools = ["Read", "Grep", "Glob", "Edit(changes/*/spec.md)"]
+done_when = "changes/NNN/spec.md exists and has a '## Code seams' section"
+
+[[steps]]
+name = "approve"
+done_when = "a human ran `kit approve NNN` and changes/NNN/approval.md exists"
+
+[[steps]]
+name = "write"
+agent = "claude"
+model = "claude-sonnet-5-5"
+effort = "medium"
+# Proposal by Claude, pending review. Gate failures count here (R6).
+max_attempts = 2
+max_turns = 60
+timeout_minutes = 60
+allowed_tools = ["Read", "Grep", "Glob", "Edit", "Write"]
+done_when = "the writer finished without a denial or a stop"
+
+[[steps]]
+name = "gates"
+done_when = "every command in [gates] of ai-kit.toml exited 0"
+
+[[steps]]
+name = "verify"
+agent = "agy"
+model = "gemini-4-neon"
+effort = "medium"
+# The AGY has no turn limit, so verification has only a time limit.
+timeout_minutes = 30
+# Proposal by Claude, pending review: unreadable or failed verifications
+# allowed per round before the change stops.
+max_attempts = 2
+max_rejections = 2
+fallback_agent = "claude"
+fallback_model = "claude-opus-5-5"
+fallback_effort = "medium"
+# The fallback is a Claude model, which has turns: 30, the verifier limit of C27.
+fallback_max_turns = 30
+done_when = "a verification report with no coded finding"
+
+[[steps]]
+name = "integrate"
+done_when = "the kit merged the change, or it waits for a human because of [merge] human_review_paths"

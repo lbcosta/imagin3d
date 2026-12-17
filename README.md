@@ -23,3 +23,16 @@ cd build && ./imagin3d
 ```
 
 Abre uma janela de 500 × 500 pixels com a cena. No WSL, a janela precisa do WSLg (Windows 11).
+
+## Mudanças pelo `kit` do ai-kit
+
+Este repositório é o banco de prova do marco M2 do Harkness: as mudanças passam pelo laço do `kit` (spec, escritor, portões, verificador, merge), instalado à mão a partir do `template/` do `lbcosta/harkness`. Rode sempre a partir da `main`, no WSL, com o `claude`, o `agy` e o `gh` autenticados:
+
+```sh
+python3 -m kit new "o que a mudança deve fazer"
+python3 -m kit advance 1      # escreve a spec e para para a aprovação
+python3 -m kit approve 1      # aprova a spec (ou libera um merge que espera)
+python3 -m kit advance 1      # escritor, portões, verificador e merge
+```
+
+A configuração fica em `route.toml` e `ai-kit.toml`, e os registros de cada mudança em `changes/NNN/`. `python3 -m kit.negative_tests` prova que as travas barram.
