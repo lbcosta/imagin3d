@@ -1,7 +1,7 @@
 {
   "change": "001",
   "branch": "change/001",
-  "state": "in-progress",
+  "state": "merged",
   "created_at": "2026-12-17T17:46:16.912905+00:00",
   "route": [
     "spec",
@@ -151,6 +151,10 @@
     {
       "state": "in-progress",
       "at": "2026-12-17T18:23:41.574807+00:00"
+    },
+    {
+      "state": "merged",
+      "at": "2026-12-17T18:23:41.965385+00:00"
     }
   ],
   "quota_ceiling": {
@@ -190,5 +194,19 @@
       "issue": "https://github.com/lbcosta/imagin3d/issues/3"
     }
   ],
-  "merge_approved": "waiting-human"
+  "merge_approved": "waiting-human",
+  "merged_at": "2026-12-17T18:23:41.965355+00:00",
+  "summary": {
+    "cost_usd": 0.567012,
+    "cost_unknown_calls": 1,
+    "verification_rounds": 1,
+    "writer": [
+      "anthropic/claude-sonnet-5-5"
+    ],
+    "verifiers": [
+      "google/gemini-4-neon"
+    ],
+    "quota_wait_hours": 0,
+    "fixes": null
+  }
 }
