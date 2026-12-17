@@ -1,0 +1,37 @@
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+-- Getting raylib from Github
+-- Testing if -Werror=pointer-arith can be used -- compiles
+-- Testing if -Werror=implicit-function-declaration can be used -- compiles
+-- Testing if -fno-strict-aliasing can be used -- compiles
+-- Using raylib's GLFW
+-- Including X11 support
+-- Audio Backend: miniaudio
+-- Building raylib static library
+-- Generated build type: Release
+-- Compiling with the flags:
+--   PLATFORM=PLATFORM_DESKTOP
+--   GRAPHICS=GRAPHICS_API_OPENGL_33
+-- Configuring done (5.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/leo/harkness-m2/imagin3d/build
+[  1%] Building CXX object CMakeFiles/scene_test.dir/tests/scene_test.cpp.o
+[  2%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Scene/Scene.cpp.o
+[  4%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Camera/PerspectiveCamera.cpp.o
+[  5%] Building CXX object CMakeFiles/scene_test.dir/src/lib/VectorRay/VectorRay.cpp.o
+[  8%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Lighting/ColorByte.cpp.o
+[  8%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Lighting/Reflection.cpp.o
+[  9%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Math/vec3.cpp.o
+[ 10%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Math/vec4.cpp.o
+[ 12%] Building CXX object CMakeFiles/scene_test.dir/src/lib/Math/mat4.cpp.o
+[ 18%] Built target camera_test
+[ 22%] Built target color_test
+[ 28%] Built target lighting_test
+[ 59%] Built target glfw
+[ 70%] Built target raylib
+[ 71%] Building CXX object CMakeFiles/imagin3d.dir/src/lib/Scene/Scene.cpp.o
+[ 72%] Linking CXX executable imagin3d
+[ 74%] Linking CXX executable scene_test
+[100%] Built target imagin3d
+[100%] Built target scene_test
+
+[exit 0]
