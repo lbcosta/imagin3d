@@ -1,7 +1,7 @@
 {
   "change": "002",
   "branch": "change/002",
-  "state": "in-progress",
+  "state": "waiting-human",
   "created_at": "2026-12-17T18:52:09.611198+00:00",
   "route": [
     "spec",
@@ -143,6 +143,10 @@
     {
       "state": "in-progress",
       "at": "2026-12-17T18:56:47.107546+00:00"
+    },
+    {
+      "state": "waiting-human",
+      "at": "2026-12-17T18:58:18.906008+00:00"
     }
   ],
   "quota_ceiling": {
@@ -171,5 +175,15 @@
       "report": "changes/002/verification-1.md"
     }
   ],
-  "verify_attempts": 0
+  "verify_attempts": 0,
+  "reviewed_paths": [
+    "CMakeLists.txt"
+  ],
+  "notifications": [
+    {
+      "why": "touches paths that need human review: CMakeLists.txt",
+      "at": "2026-12-17T18:58:15.384216+00:00",
+      "issue": "https://github.com/lbcosta/imagin3d/issues/6"
+    }
+  ]
 }
