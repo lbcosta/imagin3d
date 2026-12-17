@@ -1,0 +1,31 @@
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+-- Getting raylib from Github
+-- Testing if -Werror=pointer-arith can be used -- compiles
+-- Testing if -Werror=implicit-function-declaration can be used -- compiles
+-- Testing if -fno-strict-aliasing can be used -- compiles
+-- Using raylib's GLFW
+-- Including X11 support
+-- Audio Backend: miniaudio
+-- Building raylib static library
+-- Generated build type: Release
+-- Compiling with the flags:
+--   PLATFORM=PLATFORM_DESKTOP
+--   GRAPHICS=GRAPHICS_API_OPENGL_33
+-- Configuring done (4.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/leo/harkness-m2/imagin3d/build
+[  3%] Building CXX object CMakeFiles/camera_test.dir/tests/camera_test.cpp.o
+[  3%] Building CXX object CMakeFiles/camera_test.dir/src/lib/VectorRay/VectorRay.cpp.o
+[  5%] Building CXX object CMakeFiles/camera_test.dir/src/lib/Math/vec3.cpp.o
+[  7%] Building CXX object CMakeFiles/camera_test.dir/src/lib/Camera/PerspectiveCamera.cpp.o
+[ 49%] Built target glfw
+[ 63%] Built target raylib
+[ 67%] Building CXX object CMakeFiles/imagin3d.dir/src/main.cpp.o
+[ 67%] Building CXX object CMakeFiles/imagin3d.dir/src/lib/Scene/Scene.cpp.o
+[ 69%] Building CXX object CMakeFiles/imagin3d.dir/src/lib/Camera/PerspectiveCamera.cpp.o
+[ 70%] Linking CXX executable imagin3d
+[ 72%] Linking CXX executable camera_test
+[100%] Built target imagin3d
+[100%] Built target camera_test
+
+[exit 0]

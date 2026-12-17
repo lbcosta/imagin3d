@@ -37,3 +37,12 @@ target_include_directories(imagin3d PRIVATE ${raylib_INCLUDE_DIRS})
 
 # link all libraries to the project
 target_link_libraries(imagin3d PRIVATE ${LIB1})
+
+# tests (no raylib)
+enable_testing()
+add_executable(camera_test
+        tests/camera_test.cpp
+        src/lib/Camera/PerspectiveCamera.cpp
+        src/lib/VectorRay/VectorRay.cpp
+        src/lib/Math/vec3.cpp)
+add_test(NAME camera_test COMMAND camera_test)

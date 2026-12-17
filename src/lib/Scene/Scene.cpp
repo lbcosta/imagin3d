@@ -8,15 +8,10 @@
 
 #include "raylib.h"
 
-constexpr double FIXED_Z = -30;
-
-Scene::Scene(const SceneParams& sceneParams) {
-    this->cameraPosition = sceneParams.CameraPosition;
+Scene::Scene(const SceneParams& sceneParams) : camera(sceneParams.Camera) {
     this->lightPosition = sceneParams.LightPosition;
     this->lightIntensity = sceneParams.LightIntensity;
     this->ambientLight = sceneParams.AmbientLight;
-    this->windowWidth = sceneParams.WindowWidth;
-    this->windowHeight = sceneParams.WindowHeight;
     this->canvasRowsNumber = sceneParams.CanvasRowsNumber;
     this->canvasColsNumber = sceneParams.CanvasColsNumber;
     this->objects = sceneParams.Objects;
@@ -25,18 +20,9 @@ Scene::Scene(const SceneParams& sceneParams) {
 void Scene::Render() {
     Color pixel;
 
-    double deltaY = this->windowHeight / this->canvasRowsNumber;
-    double deltaX = this->windowWidth / this->canvasColsNumber;
-
     for (int row = 0; row <= this->canvasRowsNumber; row++) {
         for (int col = 0; col <= this->canvasColsNumber; col++) {
-            vec3 currentPosition = {
-                (-this->windowWidth/2) + (deltaX/2) + (col * deltaX),
-                (this->windowHeight/2) - (deltaY/2) - (row * deltaY),
-                FIXED_Z
-            };
-
-            VectorRay ray(this->cameraPosition, currentPosition);
+            VectorRay ray = this->camera.PrimaryRay(row, col, this->canvasRowsNumber, this->canvasColsNumber);
             if (Object* closestObject = this->GetClosestObject(ray); closestObject != nullptr) {
                 vec3 color = this->CalculateObjectLighting(closestObject, ray);
                 pixel.r = static_cast<unsigned char>(color.r * 255);
