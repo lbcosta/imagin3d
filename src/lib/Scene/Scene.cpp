@@ -22,8 +22,8 @@ Scene::Scene(const SceneParams& sceneParams) : camera(sceneParams.Camera) {
 void Scene::Render() {
     Color pixel;
 
-    for (int row = 0; row <= this->canvasRowsNumber; row++) {
-        for (int col = 0; col <= this->canvasColsNumber; col++) {
+    for (int row = 0; row < this->canvasRowsNumber; row++) {
+        for (int col = 0; col < this->canvasColsNumber; col++) {
             VectorRay ray = this->camera.PrimaryRay(row, col, this->canvasRowsNumber, this->canvasColsNumber);
             if (Object* closestObject = this->GetClosestObject(ray); closestObject != nullptr) {
                 vec3 color = this->CalculateObjectLighting(closestObject, ray);

@@ -57,3 +57,16 @@ add_executable(color_test
         tests/color_test.cpp
         src/lib/Lighting/ColorByte.cpp)
 add_test(NAME color_test COMMAND color_test)
+
+add_executable(scene_test
+        tests/scene_test.cpp
+        src/lib/Scene/Scene.cpp
+        src/lib/Camera/PerspectiveCamera.cpp
+        src/lib/VectorRay/VectorRay.cpp
+        src/lib/Lighting/Reflection.cpp
+        src/lib/Lighting/ColorByte.cpp
+        src/lib/Math/vec3.cpp
+        src/lib/Math/vec4.cpp
+        src/lib/Math/mat4.cpp)
+target_include_directories(scene_test PRIVATE tests/stubs)
+add_test(NAME scene_test COMMAND scene_test)
